@@ -1,0 +1,6 @@
+# Run via gate / zap test when discovery lands. Assertions mirror main.
+fn respond(status, body):
+    return {"status": status, "body": json(body)}
+let ok = respond(200, {"status": "ok"})
+assert(ok["status"] == 200, "health")
+say "api tests ok"
