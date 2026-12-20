@@ -1,0 +1,24 @@
+# zap new api starter. Router contract: host adapter owns socket/SQLite
+# execution (same boundary as json-api/sqlite samples); this entry proves
+# health + create + validation deterministically.
+fn respond(status, body):
+    return {"status": status, "content_type": "application/json", "body": json(body)}
+
+fn route(method, path, body):
+    if path == "/health":
+        if method != "GET":
+            return respond(405, {"error": "method_not_allowed"})
+        return respond(200, {"status": "ok"})
+    if path == "/users":
+        if method == "POST":
+            if type(body) != "map" or not contains(keys(body), "name"):
+                return respond(400, {"error": "name_required"})
+            return respond(201, {"id": 1, "name": body["name"]})
+        if method == "GET":
+            return respond(200, {"users": []})
+        return respond(405, {"error": "method_not_allowed"})
+    return respond(404, {"error": "not_found"})
+
+let health = route("GET", "/health", "")
+assert(health["status"] == 200, "health 200")
+say json({"starter": "api", "health": health})

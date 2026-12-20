@@ -1,0 +1,4 @@
+# Config precedence: default < zap.toml < env < CLI (plan 10.3).
+# Secrets: names only here, never values in source.
+fn default_config():
+    return {"host": "127.0.0.1", "port": 8080, "database": "data/app.db", "secret_names": []}
