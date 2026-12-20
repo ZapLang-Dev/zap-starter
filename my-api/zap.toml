@@ -1,0 +1,23 @@
+[package]
+name = "my-api"
+version = "0.1.0"
+main = "src/main.zp"
+zap = ">=2.11.19"
+license = "MIT"
+status = "starter-contract"
+
+[dependencies]
+
+[database]
+kind = "sqlite"
+path = "data/app.db"
+migrations = "migrations"
+
+[permissions]
+net_listen = ["127.0.0.1:8080"]
+fs_read = ["public", "migrations"]
+fs_write = ["data"]
+
+[build]
+profile = "release"
+targets = ["linux-x86_64", "windows-x86_64", "macos-arm64"]
