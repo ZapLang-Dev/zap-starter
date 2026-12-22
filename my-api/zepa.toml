@@ -2,7 +2,7 @@
 name = "my-api"
 version = "0.1.0"
 main = "src/main.zp"
-zap = ">=2.11.19"
+zepa = ">=2.11.19"
 license = "MIT"
 status = "starter-contract"
 

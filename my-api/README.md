@@ -1,6 +1,6 @@
-# my-api (zap new api starter)
+# my-api (zepa new api starter)
 
-Health endpoint in <10 minutes (plan M4): `zap check .` then run entry.
+Health endpoint in <10 minutes (plan M4): `zepa check .` then run entry.
 
 ## Routes
 - `GET /health` -> 200 `{"status":"ok"}`

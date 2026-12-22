@@ -1,4 +1,4 @@
-# zap new api starter. Router contract: host adapter owns socket/SQLite
+# zepa new api starter. Router contract: host adapter owns socket/SQLite
 # execution (same boundary as json-api/sqlite samples); this entry proves
 # health + create + validation deterministically.
 fn respond(status, body):
